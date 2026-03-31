@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Inspect Requests</title>
+  <style>
+    :root { color-scheme: dark; }
+    body { font-family: Arial, sans-serif; max-width: 1100px; margin: 32px auto; padding: 0 16px 32px; background: #121418; color: #e6edf3; }
+    .top { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
+    .meta { background: #1b212a; border: 1px solid #30363d; border-radius: 10px; padding: 14px 16px; margin: 16px 0; }
+    .meta p { margin: 8px 0; }
+    .request-card { background: #1b212a; border: 1px solid #30363d; border-radius: 10px; margin-bottom: 14px; padding: 14px; }
+    .request-header { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; margin-bottom: 10px; }
+    .method-pill { border-radius: 999px; padding: 2px 8px; font-size: 12px; border: 1px solid transparent; }
+    .method-get { background: #1f6feb33; color: #79c0ff; border-color: #1f6feb; }
+    .method-post { background: #23863633; color: #3fb950; border-color: #238636; }
+    .method-put { background: #bf870033; color: #d29922; border-color: #bf8700; }
+    .method-delete { background: #da363333; color: #ff7b72; border-color: #da3633; }
+    .method-patch { background: #a371f733; color: #d2a8ff; border-color: #a371f7; }
+    h4 { margin: 10px 0 6px; }
+    pre { margin: 0; padding: 10px; overflow-x: auto; background: #0d1117; border: 1px solid #30363d; border-radius: 8px; white-space: pre-wrap; }
+    .copy-btn, .danger { border-radius: 6px; border: none; padding: 8px 10px; font-weight: 600; cursor: pointer; }
+    .copy-btn { background: #1f6feb; color: #fff; }
+    .danger { background: #da3633; color: #fff; }
+    a { color: #58a6ff; }
+  </style>
+</head>
+<body>
+  <div class="top">
+    <h1>Request Inspector</h1>
+    <a href="/">Create another endpoint</a>
+  </div>
+  <div class="meta">
+    <p><strong>Endpoint ID:</strong> <code id="endpoint-id">...</code></p>
+    <p><strong>Webhook URL:</strong> <code id="webhook-url">...</code></p>
+    <p id="socket-status">Connecting live updates...</p>
+    <button class="danger" id="delete-endpoint" type="button">Delete endpoint data</button>
+  </div>
+
+  <section id="requests"></section>
+
+  <script src="/static/app.js"></script>
+</body>
+</html>
